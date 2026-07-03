@@ -1,0 +1,97 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "com.studentapp.studentapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.27.0"
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "flexEnabled": true,
+
+    "dependencies": {
+      "minUI5Version": "1.149.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.studentapp.studentapp.i18n.i18n"
+        }
+      }
+    },
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.studentapp.studentapp.view",
+        "async": true,
+        "viewPath": "com.studentapp.studentapp.view"
+      },
+
+      "routes": [
+        {
+          "name": "RouteMainPage",
+          "pattern": "",
+          "target": "TargetMainPage"
+        }
+      ],
+
+      "targets": {
+        "TargetMainPage": {
+          "id": "MainPage",
+          "name": "MainPage"
+        }
+      }
+    },
+
+    "rootView": {
+      "viewName": "com.studentapp.studentapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
